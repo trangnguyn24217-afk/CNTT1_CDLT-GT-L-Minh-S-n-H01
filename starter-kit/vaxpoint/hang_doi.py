@@ -15,7 +15,21 @@ class LinkedQueue:
         self.tail = None    # node cuối hàng (khách tiêm vừa đến)
         self._size = 0
 
-    # is_empty, peek, to_list: có sẵn, giữ nguyên
+    def is_empty(self):
+        return self.head is None
+
+    def peek(self):
+        if self.head is None:
+            raise IndexError("hàng đợi rỗng")
+        return self.head.value
+
+    def to_list(self):
+        ket_qua = []
+        hien_tai = self.head
+        while hien_tai is not None:
+            ket_qua.append(hien_tai.value)
+            hien_tai = hien_tai.next
+        return ket_qua
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
